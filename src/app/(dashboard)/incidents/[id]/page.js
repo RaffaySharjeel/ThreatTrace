@@ -1,13 +1,26 @@
+
 import Link from "next/link";
-import { ArrowLeft, Siren, UserRound, Calendar, Tag } from "lucide-react";
+import {
+  ArrowLeft,
+  Siren,
+  UserRound,
+  Calendar,
+  Tag,
+} from "lucide-react";
 
 export function generateStaticParams() {
-  return [{ id: "INC-001" }, { id: "INC-002" }, { id: "INC-003" }];
+  return [
+    { id: "INC-001" },
+    { id: "INC-002" },
+    { id: "INC-003" },
+  ];
 }
 
-export default function IncidentDetailPage() {
+export default async function IncidentDetailPage({ params }) {
+  const { id } = await params;
+
   const incident = {
-    id: "INC-001",
+    id,
     title: "Phishing Campaign Detected",
     category: "Phishing",
     severity: "Critical",
@@ -31,25 +44,34 @@ export default function IncidentDetailPage() {
       <section className="surface p-6 space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-mono text-blue-400">{incident.id}</p>
-            <h1 className="text-2xl font-bold text-white mt-1">{incident.title}</h1>
+            <p className="text-sm font-mono text-blue-400">
+              {incident.id}
+            </p>
+            <h1 className="text-2xl font-bold text-white mt-1">
+              {incident.title}
+            </h1>
           </div>
+
           <div className="p-3 rounded-xl bg-red-500/10 text-red-400">
             <Siren size={22} />
           </div>
         </div>
 
-        <p className="text-sm text-slate-400">{incident.description}</p>
+        <p className="text-sm text-slate-400">
+          {incident.description}
+        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-sm">
           <div className="flex items-center gap-2 text-slate-300">
             <Tag size={16} className="text-blue-400" />
             <span>{incident.category}</span>
           </div>
+
           <div className="flex items-center gap-2 text-slate-300">
             <UserRound size={16} className="text-cyan-400" />
             <span>{incident.assignee}</span>
           </div>
+
           <div className="flex items-center gap-2 text-slate-300">
             <Calendar size={16} className="text-purple-400" />
             <span>{incident.date}</span>
