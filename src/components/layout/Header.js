@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -17,13 +16,12 @@ import {
   LayoutDashboard,
   Users,
   Package,
-  BriefcaseBusiness,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
 const pages = [
-  { name: "Dashboard", path: "/", icon: LayoutDashboard, keywords: "overview home" },
-  { name: "Threat Intelligence", path: "/threats", icon: ShieldAlert, keywords: "threats intelligence" },
+  { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard, keywords: "overview home" },
+  { name: "Threat Intelligence", path: "/threats", icon: ShieldAlert, keywords: "threats intelligence ioc" },
   { name: "Incidents", path: "/incidents", icon: FileText, keywords: "incident reports" },
   { name: "Investigations", path: "/investigations", icon: Search, keywords: "investigation cases" },
   { name: "Assets", path: "/assets", icon: Package, keywords: "servers devices network" },
@@ -71,8 +69,10 @@ export default function Header() {
   const notificationRef = useRef(null);
   const profileRef = useRef(null);
 
-  const currentPage =
-    pages.find((page) => page.path === pathname)?.name || "Overview";
+  const matchedPage = pages.find(
+    (page) => pathname === page.path || pathname.startsWith(page.path + "/")
+  );
+  const currentPage = matchedPage?.name || "Overview";
 
   const unreadCount = notifications.length - readNotifications.length;
 
@@ -149,8 +149,9 @@ export default function Header() {
       <div className="flex items-center gap-3">
         <button
           type="button"
+          onClick={() => navigate("/dashboard")}
           className="md:hidden text-slate-400 hover:text-white"
-          aria-label="Open menu"
+          aria-label="Go to dashboard"
         >
           <Menu size={22} />
         </button>
@@ -164,7 +165,6 @@ export default function Header() {
 
       {/* Right Side */}
       <div className="flex items-center gap-4">
-
         {/* Search */}
         <div ref={searchRef} className="relative">
           <button
@@ -397,10 +397,7 @@ export default function Header() {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    alert("Authentication is not implemented yet.");
-                    setProfileOpen(false);
-                  }}
+                  onClick={() => navigate("/login")}
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-400 hover:bg-red-500/10"
                 >
                   <LogOut size={17} />
@@ -413,4 +410,4 @@ export default function Header() {
       </div>
     </header>
   );
-}
+} 
