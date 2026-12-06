@@ -5,13 +5,46 @@ export function generateStaticParams() {
   return [{ id: "IOC-001" }, { id: "IOC-002" }, { id: "IOC-003" }];
 }
 
-export default function ThreatDetailPage() {
-  const indicator = {
+const sampleIndicators = {
+  "IOC-001": {
     id: "IOC-001",
     type: "IP Address",
     value: "192.0.2.45",
     severity: "Critical",
     confidence: "95%",
+    status: "Active",
+    source: "Manual Entry",
+  },
+  "IOC-002": {
+    id: "IOC-002",
+    type: "Domain",
+    value: "malicious-example.test",
+    severity: "High",
+    confidence: "88%",
+    status: "Active",
+    source: "Threat Feed",
+  },
+  "IOC-003": {
+    id: "IOC-003",
+    type: "File Hash",
+    value: "a1b2c3d4e5f67890",
+    severity: "Medium",
+    confidence: "76%",
+    status: "Active",
+    source: "Manual Entry",
+  },
+};
+
+export default async function ThreatDetailPage({ params }) {
+  const { id } = await params;
+  const normalizedId = decodeURIComponent(id || "IOC-001").toUpperCase();
+
+  const indicator = sampleIndicators[normalizedId] || {
+    id: normalizedId,
+    type: "Indicator",
+    value: normalizedId,
+    severity: "Medium",
+    confidence: "80%",
     status: "Active",
     source: "Manual Entry",
   };

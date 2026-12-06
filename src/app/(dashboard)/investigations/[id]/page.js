@@ -5,8 +5,8 @@ export function generateStaticParams() {
   return [{ id: "INV-001" }, { id: "INV-002" }, { id: "INV-003" }];
 }
 
-export default function InvestigationDetailPage() {
-  const item = {
+const sampleInvestigations = {
+  "INV-001": {
     id: "INV-001",
     title: "Phishing Email Investigation",
     incidentId: "INC-001",
@@ -14,6 +14,39 @@ export default function InvestigationDetailPage() {
     status: "In Progress",
     date: "Nov 03, 2026",
     description: "Investigating suspicious emails targeting employees.",
+  },
+  "INV-002": {
+    id: "INV-002",
+    title: "Unauthorized Login Investigation",
+    incidentId: "INC-002",
+    assignee: "Ahmed",
+    status: "Open",
+    date: "Nov 03, 2026",
+    description: "Reviewing repeated failed login attempts.",
+  },
+  "INV-003": {
+    id: "INV-003",
+    title: "Malware Analysis",
+    incidentId: "INC-003",
+    assignee: "Ali",
+    status: "Completed",
+    date: "Nov 02, 2026",
+    description: "Investigating a malicious file found on an endpoint.",
+  },
+};
+
+export default async function InvestigationDetailPage({ params }) {
+  const { id } = await params;
+  const normalizedId = decodeURIComponent(id || "INV-001").toUpperCase();
+
+  const item = sampleInvestigations[normalizedId] || {
+    id: normalizedId,
+    title: `Investigation ${normalizedId}`,
+    incidentId: "N/A",
+    assignee: "Raffay",
+    status: "Open",
+    date: "Nov 03, 2026",
+    description: "Investigation case details view.",
   };
 
   return (
