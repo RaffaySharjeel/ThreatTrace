@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -71,7 +72,7 @@ const statusStyles = {
   Resolved: "bg-green-500/10 text-green-400",
 };
 
-export default function IncidentDetailPage() {
+function IncidentDetailContent() {
   const params = useParams();
   const rawId = Array.isArray(params?.id) ? params.id[0] : params?.id;
   const incidentId = decodeURIComponent(rawId || "INC-001").toUpperCase();
@@ -230,5 +231,13 @@ export default function IncidentDetailPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+export default function IncidentDetailPage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-sm text-slate-400">Loading incident details...</div>}>
+      <IncidentDetailContent />
+    </Suspense>
   );
 }
